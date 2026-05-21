@@ -1,0 +1,18 @@
+[project]
+name = "ai-operational-intelligence"
+version = "0.1.0"
+description = "Local-first AI Operational Intelligence Platform"
+requires-python = ">=3.11"
+readme = "README.md"
+
+[tool.uv.workspace]
+members = [
+    "libs/oi-common",
+    "services/api-gateway",
+    "services/ingestion",
+    "services/graph-service",
+    "services/vector-service",
+    "services/incident-intelligence",
+    "services/intelligence-engine",
+    "services/inference",
+]

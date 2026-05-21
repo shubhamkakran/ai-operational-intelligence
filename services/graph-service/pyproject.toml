@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "oi-graph-service"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "oi-common>=0.1.0",
+    "fastapi>=0.109",
+    "uvicorn[standard]>=0.27",
+    "neo4j>=5.16",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]

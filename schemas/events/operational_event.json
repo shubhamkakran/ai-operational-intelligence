@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oi.local/schemas/operational_event.json",
+  "title": "OperationalEvent",
+  "type": "object",
+  "required": ["event_id", "event_type", "tenant_id", "source", "timestamp", "payload"],
+  "properties": {
+    "event_id": { "type": "string", "format": "uuid" },
+    "event_type": {
+      "type": "string",
+      "enum": ["signal", "incident", "change", "topology", "intelligence_report"]
+    },
+    "tenant_id": { "type": "string" },
+    "source": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "correlation_id": { "type": ["string", "null"] },
+    "payload": { "type": "object" }
+  },
+  "additionalProperties": false
+}

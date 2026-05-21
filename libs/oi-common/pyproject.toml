@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "oi-common"
+version = "0.1.0"
+description = "Shared library for AI Operational Intelligence Platform"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.5",
+    "pydantic-settings>=2.1",
+    "aiokafka>=0.10",
+    "prometheus-client>=0.19",
+    "structlog>=24.1",
+    "httpx>=0.26",
+    "tenacity>=8.2",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["oi_common"]

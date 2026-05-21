@@ -1,0 +1,32 @@
+# Development overrides — expose service ports and enable hot-reload volumes
+services:
+  ingestion:
+    ports:
+      - "8101:8000"
+    volumes:
+      - ./services/ingestion/app:/app/app:ro
+      - ./libs/oi-common/oi_common:/usr/local/lib/python3.11/site-packages/oi_common:ro
+
+  graph-service:
+    ports:
+      - "8102:8000"
+
+  vector-service:
+    ports:
+      - "8103:8000"
+
+  incident-intelligence:
+    ports:
+      - "8104:8000"
+
+  intelligence-engine:
+    ports:
+      - "8105:8000"
+
+  inference:
+    ports:
+      - "8106:8000"
+
+  api-gateway:
+    environment:
+      OI_LOG_LEVEL: DEBUG
