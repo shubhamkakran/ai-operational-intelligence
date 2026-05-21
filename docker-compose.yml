@@ -77,10 +77,11 @@ services:
       NEO4J_PLUGINS: '["apoc"]'
       NEO4J_dbms_security_procedures_unrestricted: apoc.*
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:7474 || exit 1"]
+      test: ["CMD-SHELL", "curl -sf http://localhost:7474 > /dev/null || exit 1"]
       interval: 15s
       timeout: 10s
-      retries: 10
+      retries: 15
+      start_period: 90s
     volumes:
       - neo4j-data:/data
     networks:
@@ -93,10 +94,11 @@ services:
     volumes:
       - qdrant-data:/qdrant/storage
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:6333/healthz || exit 1"]
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333' || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 10
+      start_period: 20s
     networks:
       - oi-network
 
